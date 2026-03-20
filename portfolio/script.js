@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const slide = `
           <li class="carousel-slide ${isCurrent}">
             <div class="parallelogram fill-height">
-               ${renderCallback(item)}
+               ${renderCallback(item, index)}
             </div>
           </li>
         `;
@@ -46,24 +46,46 @@ document.addEventListener('DOMContentLoaded', () => {
     renderCarousel('projects', portfolioData.projects, item => `
       <div class="card-content image-card">
         <img src="${item.image}" alt="${item.title}">
-        <div class="slide-info">${item.title}</div>
+        <div class="slide-info" style="display:flex; flex-direction:column; gap:8px;">
+          <span style="font-size: 1.5rem; font-weight: 900; color: var(--accent-color);">${item.title}</span>
+          ${item.description ? `<span style="font-size: 1rem; font-weight: normal; color: #fff; text-transform: none; letter-spacing: normal;">${item.description}</span>` : ''}
+          ${item.link ? `<a href="${item.link}" target="_blank" style="color: var(--accent-color); font-size: 1rem; letter-spacing: normal; text-transform: none; text-decoration: underline;">View Repository ↗</a>` : ''}
+        </div>
       </div>
     `);
 
-    renderCarousel('blog', portfolioData.blog, item => `
+    renderCarousel('blog', portfolioData.blog, (item, index) => `
       <div class="card-content text-centric">
+        <img src="${item.image}" alt="${item.title}" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin-bottom:15px; border:3px solid #000;">
         <h3>${item.title}</h3>
         <p>${item.description}</p>
-        <a href="${item.link}" class="read-more">Read Article</a>
+        <button class="read-more" onclick="openBlogModal(${index})" style="cursor:pointer;">Read Article</button>
       </div>
     `);
 
-    renderCarousel('interests', portfolioData.interests, item => `
-      <div class="card-content image-card">
-        <img src="${item.image}" alt="${item.title}">
-        <div class="slide-info">${item.title}</div>
-      </div>
-    `);
+    const bentoContainer = document.getElementById('bento-interests');
+    if (bentoContainer && portfolioData.interests) {
+      bentoContainer.innerHTML = '';
+      portfolioData.interests.forEach(item => {
+        bentoContainer.insertAdjacentHTML('beforeend', `
+          <div class="bento-item">
+            <img src="${item.image}" alt="${item.title}">
+            <div class="bento-label">${item.title}</div>
+          </div>
+        `);
+      });
+    }
+
+    // Render Skills Marquee
+    const skillTrack1 = document.getElementById('skills-track-1');
+    const skillTrack2 = document.getElementById('skills-track-2');
+    if (skillTrack1 && skillTrack2 && portfolioData.skills) {
+      const skillsHtml = portfolioData.skills.map(skill => `<span class="skill-item">${skill}</span>`).join('<span class="dot">•</span>');
+      skillTrack1.innerHTML = skillsHtml + '<span class="dot">•</span>' + skillsHtml;
+      
+      const skillsHtmlRev = portfolioData.skills.slice().reverse().map(skill => `<span class="skill-item">${skill}</span>`).join('<span class="dot">•</span>');
+      skillTrack2.innerHTML = skillsHtmlRev + '<span class="dot">•</span>' + skillsHtmlRev;
+    }
   }
 
   // --- 2. Initialize Carousels ---
@@ -72,6 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   carousels.forEach(container => {
     const track = container.querySelector('.carousel-track');
+    if (!track) return;
     const slides = Array.from(track.querySelectorAll('.carousel-slide'));
     const nextBtn = container.querySelector('.next-btn');
     const prevBtn = container.querySelector('.prev-btn');
@@ -97,9 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
       track.style.transition = 'transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)';
     };
 
-    // Timeout ensures images and DOM are parsed before bounding calculation
     setTimeout(setSlidePositions, 100);
-
     window.addEventListener('resize', setSlidePositions);
 
     const moveToSlide = (currentSlide, targetSlide) => {
@@ -149,6 +170,33 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     });
+  });
+
+  // --- 4. Modal Logic ---
+  
+  window.openBlogModal = function(index) {
+    if (typeof portfolioData !== 'undefined' && portfolioData.blog) {
+      const blog = portfolioData.blog[index];
+      document.getElementById('modal-title').textContent = blog.title;
+      document.getElementById('modal-image').src = blog.image;
+      document.getElementById('modal-text').textContent = blog.content;
+      document.getElementById('blog-modal').classList.add('show');
+    }
+  };
+
+  const closeModalBtn = document.querySelector('.close-modal');
+  if (closeModalBtn) {
+    closeModalBtn.addEventListener('click', () => {
+      document.getElementById('blog-modal').classList.remove('show');
+    });
+  }
+
+  // Close when clicking outside content
+  window.addEventListener('click', (e) => {
+    const modal = document.getElementById('blog-modal');
+    if (e.target === modal) {
+      modal.classList.remove('show');
+    }
   });
 
 });
