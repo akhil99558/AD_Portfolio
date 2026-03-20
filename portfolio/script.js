@@ -1,6 +1,73 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-  // Multi-Carousel Logic dynamically handles all elements with .carousel-container
+  // --- 1. Render Dynamic Content from data.js ---
+
+  const expContainer = document.querySelector('.experience-container');
+  if (expContainer && typeof portfolioData !== 'undefined') {
+    expContainer.innerHTML = ''; 
+    portfolioData.experience.forEach(exp => {
+      const card = `
+        <div class="experience-card parallelogram" tabindex="0">
+          <div class="card-content">
+            <div class="card-header">
+              <h3>${exp.title}</h3>
+              <span class="company">${exp.company}</span>
+            </div>
+            <div class="card-body">
+              <p class="date">${exp.date}</p>
+              <p>${exp.description}</p>
+            </div>
+          </div>
+        </div>
+      `;
+      expContainer.insertAdjacentHTML('beforeend', card);
+    });
+  }
+
+  const renderCarousel = (selector, dataArray, renderCallback) => {
+    const container = document.querySelector(`[data-carousel="${selector}"] .carousel-track`);
+    if (container && typeof portfolioData !== 'undefined') {
+      container.innerHTML = '';
+      dataArray.forEach((item, index) => {
+        const isCurrent = index === 0 ? 'current-slide' : '';
+        const slide = `
+          <li class="carousel-slide ${isCurrent}">
+            <div class="parallelogram fill-height">
+               ${renderCallback(item)}
+            </div>
+          </li>
+        `;
+        container.insertAdjacentHTML('beforeend', slide);
+      });
+    }
+  };
+
+  if (typeof portfolioData !== 'undefined') {
+    renderCarousel('projects', portfolioData.projects, item => `
+      <div class="card-content image-card">
+        <img src="${item.image}" alt="${item.title}">
+        <div class="slide-info">${item.title}</div>
+      </div>
+    `);
+
+    renderCarousel('blog', portfolioData.blog, item => `
+      <div class="card-content text-centric">
+        <h3>${item.title}</h3>
+        <p>${item.description}</p>
+        <a href="${item.link}" class="read-more">Read Article</a>
+      </div>
+    `);
+
+    renderCarousel('interests', portfolioData.interests, item => `
+      <div class="card-content image-card">
+        <img src="${item.image}" alt="${item.title}">
+        <div class="slide-info">${item.title}</div>
+      </div>
+    `);
+  }
+
+  // --- 2. Initialize Carousels ---
+
   const carousels = document.querySelectorAll('.carousel-container');
 
   carousels.forEach(container => {
@@ -12,14 +79,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if(slides.length === 0) return;
 
     const setSlidePositions = () => {
-      // Get exact width
       const slideWidth = slides[0].getBoundingClientRect().width;
       
       slides.forEach((slide, index) => {
         slide.style.left = slideWidth * index + 'px';
       });
       
-      // Keep proper placement of the currently active slide
       const currentSlide = track.querySelector('.current-slide') || slides[0];
       if (!currentSlide.classList.contains('current-slide')) {
          currentSlide.classList.add('current-slide');
@@ -28,14 +93,13 @@ document.addEventListener('DOMContentLoaded', () => {
       track.style.transition = 'none';
       track.style.transform = 'translateX(-' + currentSlide.style.left + ')';
       
-      // Force layout calculation
       track.offsetHeight;
       track.style.transition = 'transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)';
     };
 
-    setSlidePositions();
+    // Timeout ensures images and DOM are parsed before bounding calculation
+    setTimeout(setSlidePositions, 100);
 
-    // Recalculate on screen resize
     window.addEventListener('resize', setSlidePositions);
 
     const moveToSlide = (currentSlide, targetSlide) => {
@@ -49,7 +113,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const currentSlide = track.querySelector('.current-slide');
         let nextSlide = currentSlide.nextElementSibling;
         
-        // Loop back to the first slide
         if (!nextSlide) {
           nextSlide = slides[0];
         }
@@ -62,7 +125,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const currentSlide = track.querySelector('.current-slide');
         let prevSlide = currentSlide.previousElementSibling;
         
-        // Loop to the last slide
         if (!prevSlide) {
           prevSlide = slides[slides.length - 1];
         }
@@ -71,7 +133,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Smooth scroll logic for local navigation links
+  // --- 3. Smooth scroll logic ---
+  
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       e.preventDefault();
