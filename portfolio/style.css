@@ -712,59 +712,16 @@ header {
   box-shadow: 10px 10px 0px rgba(0, 0, 0, 1);
 }
 
-@media (max-width: 768px) {
-  .flex-contact {
-    flex-direction: column;
-  }
 
-  .carousel-slide {
-    padding: 0 10px;
-  }
-
-  .experience-card .card-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-  }
-
-  .title {
-    font-size: 3.5rem;
-  }
-
-  .section-title {
-    font-size: 2.2rem;
-  }
-
-  .prev-btn {
-    left: 0px;
-  }
-
-  .next-btn {
-    right: 0px;
-  }
-
-  .modal-content {
-    transform: none;
-    box-shadow: 8px 8px 0px var(--accent-color);
-  }
-
-  .modal-body,
-  .close-modal {
-    transform: none;
-  }
-
-  .modal-body {
-    padding: 30px;
-  }
-
-  .close-modal {
-    top: 10px;
-    right: 10px;
-  }
-}
 
 /* Bento Grid for Interests */
-.bento-section { padding: 100px 5%; display: flex; flex-direction: column; align-items: center; }
+.bento-section {
+  padding: 100px 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .bento-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -773,6 +730,7 @@ header {
   width: 100%;
   max-width: 1200px;
 }
+
 .bento-item {
   position: relative;
   overflow: hidden;
@@ -781,11 +739,13 @@ header {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   background: #000;
 }
+
 .bento-item:hover {
   transform: translate(-4px, -4px);
   box-shadow: 12px 12px 0px var(--shadow-color);
   z-index: 2;
 }
+
 .bento-item img {
   width: 100%;
   height: 100%;
@@ -794,11 +754,13 @@ header {
   transition: all 0.4s ease;
   opacity: 0.8;
 }
+
 .bento-item:hover img {
   filter: grayscale(0%) contrast(100%);
   transform: scale(1.05);
   opacity: 1;
 }
+
 .bento-item .bento-label {
   position: absolute;
   bottom: 0;
@@ -814,11 +776,230 @@ header {
   transform: translateY(100%);
   transition: transform 0.3s ease;
 }
+
 .bento-item:hover .bento-label {
   transform: translateY(0);
 }
-.bento-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
-.bento-item:nth-child(4) { grid-column: span 2; }
+
+.bento-item:nth-child(1) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.bento-item:nth-child(4) {
+  grid-column: span 2;
+}
+
+/* =========================================================
+   RESPONSIVE LAYOUTS (TABLETS & PHONES)
+========================================================= */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 0 3%;
+  }
+
+  .nav-links {
+    gap: 1.2rem;
+  }
+
+  .hero {
+    padding-top: 100px;
+  }
+
+  .title {
+    font-size: 4rem;
+  }
+
+  .interactive-section,
+  .carousel-section,
+  .contact-section,
+  .bento-section {
+    padding: 80px 3%;
+  }
+}
+
 @media (max-width: 768px) {
-  .bento-item:nth-child(1), .bento-item:nth-child(4) { grid-column: span 1; grid-row: span 1; }
+
+  /* Scope & Typography */
+  .title {
+    font-size: 3rem;
+  }
+
+  .section-title {
+    font-size: 2.2rem;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+
+  /* Navbar Overflow Handling */
+  .navbar {
+    height: auto;
+    padding: 15px 5%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .nav-brand {
+    font-size: 1.4rem;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+    overflow-x: auto;
+    padding-bottom: 5px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+  }
+
+  /* Hero layout pushing down correctly below navbar */
+  .hero {
+    min-height: 80vh;
+    padding-top: 120px;
+  }
+
+  /* Experience Layout */
+  .experience-card .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .experience-card h3 {
+    font-size: 1.4rem;
+  }
+
+  .experience-card .company {
+    font-size: 1rem;
+  }
+
+  .experience-card p,
+  .experience-card .date {
+    font-size: 0.9rem;
+  }
+
+  /* Carousels Scaling */
+  .carousel-container {
+    height: 550px;
+  }
+
+  .carousel-slide {
+    padding: 0 10px;
+  }
+
+  .text-centric {
+    padding: 30px;
+  }
+
+  .text-centric h3 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+  }
+
+  .text-centric p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+
+  .prev-btn {
+    left: 0px;
+    width: 50px;
+    height: 50px;
+    font-size: 1.8rem;
+  }
+
+  .next-btn {
+    right: 0px;
+    width: 50px;
+    height: 50px;
+    font-size: 1.8rem;
+  }
+
+  /* Skills Scale Down */
+  .skill-item,
+  .dot {
+    font-size: 2.2rem;
+  }
+
+  /* Bento Layout Flatten */
+  .bento-item:nth-child(1),
+  .bento-item:nth-child(4) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  /* Modal Normalization */
+  .modal-content {
+    transform: none;
+    box-shadow: 8px 8px 0px var(--accent-color);
+  }
+
+  .modal-body,
+  .close-modal {
+    transform: none;
+  }
+
+  .modal-body {
+    padding: 30px;
+  }
+
+  .modal-body h2 {
+    font-size: 2rem;
+  }
+
+  .modal-body p {
+    font-size: 1rem;
+  }
+
+  .close-modal {
+    top: 10px;
+    right: 10px;
+    width: 50px;
+    height: 50px;
+    font-size: 2rem;
+  }
+
+  /* Contact Adjustments */
+  #contact .card-content {
+    padding: 40px 20px !important;
+  }
+
+  #contact h3 {
+    font-size: 1.8rem !important;
+  }
+
+  #contact p {
+    font-size: 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+
+  /* Extra Small Phone Layout */
+  .title {
+    font-size: 2.3rem;
+  }
+
+  .carousel-container {
+    height: 620px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
 }
