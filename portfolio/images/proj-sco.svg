@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" font-family="Outfit, sans-serif">
+  <defs>
+    <pattern id="g1" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#00f0ff" stroke-opacity="0.15"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="400" fill="#09090e"/>
+  <rect width="800" height="400" fill="url(#g1)"/>
+  <g stroke="#00f0ff" stroke-width="2" fill="none" opacity="0.85">
+    <circle cx="200" cy="140" r="22"/>
+    <circle cx="600" cy="140" r="22"/>
+    <circle cx="400" cy="80" r="22"/>
+    <circle cx="300" cy="280" r="22"/>
+    <circle cx="500" cy="280" r="22"/>
+    <line x1="200" y1="140" x2="400" y2="80"/>
+    <line x1="600" y1="140" x2="400" y2="80"/>
+    <line x1="200" y1="140" x2="300" y2="280"/>
+    <line x1="600" y1="140" x2="500" y2="280"/>
+    <line x1="300" y1="280" x2="500" y2="280"/>
+    <line x1="400" y1="80" x2="300" y2="280"/>
+    <line x1="400" y1="80" x2="500" y2="280"/>
+  </g>
+  <g fill="#ff007f">
+    <circle cx="200" cy="140" r="6"/>
+    <circle cx="600" cy="140" r="6"/>
+    <circle cx="400" cy="80" r="6"/>
+    <circle cx="300" cy="280" r="6"/>
+    <circle cx="500" cy="280" r="6"/>
+  </g>
+  <text x="400" y="370" text-anchor="middle" font-size="34" font-weight="900" letter-spacing="4" fill="#fff">SCO_MULTI_AGENT</text>
+</svg>

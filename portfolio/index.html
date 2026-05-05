@@ -6,7 +6,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Akhil Samsun Mende - Portfolio</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
-  <meta name="description" content="A bold, modern landing page combining Cyberpunk Neon and Brutalist Pastel">
+  <meta name="description"
+    content="Akhil Samsun Mende — Analyst at Deloitte building Azure cloud and Azure OpenAI solutions. Developer, traveler, and writer following geopolitics and markets.">
+  <meta name="author" content="Akhil Samsun Mende">
+  <meta name="theme-color" content="#09090e">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Akhil Samsun Mende — Portfolio">
+  <meta property="og:description"
+    content="Analyst at Deloitte building cloud and AI solutions. Projects, writing, and what I'm into.">
+  <meta property="og:image" content="./images/proj-sco.svg">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Akhil Samsun Mende — Portfolio">
+  <meta name="twitter:description"
+    content="Analyst at Deloitte building cloud and AI solutions. Projects, writing, and what I'm into.">
+  <meta name="twitter:image" content="./images/proj-sco.svg">
+
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,8 +38,11 @@
 
   <!-- Navigation Bar (Cyberpunk) -->
   <nav class="navbar theme-cyber">
-    <div class="nav-brand">Portfolio.</div>
-    <ul class="nav-links">
+    <div class="nav-brand">Akhil Samsun Mende</div>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="primary-nav">
       <li><a href="#home">Home</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -42,6 +64,10 @@
         <span class="btn-front">View My Journey</span>
       </a>
     </div>
+    <a href="#experience" class="scroll-indicator" aria-label="Scroll to next section">
+      <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+      <span class="scroll-text">Scroll</span>
+    </a>
   </header>
 
   <!-- Work Experience Section -->
@@ -70,6 +96,7 @@
       </div>
       <button class="carousel-btn next-btn" aria-label="Next Slide">→</button>
     </div>
+    <div class="carousel-dots" data-dots="projects" role="tablist" aria-label="Project slides"></div>
   </section>
 
   <!-- Blog Carousel Section -->
@@ -82,6 +109,7 @@
       </div>
       <button class="carousel-btn next-btn" aria-label="Next Slide">→</button>
     </div>
+    <div class="carousel-dots" data-dots="blog" role="tablist" aria-label="Blog slides"></div>
   </section>
 
   <!-- Interests Bento Grid -->
@@ -106,15 +134,15 @@
         </p>
 
         <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 20px;">
-          <a href="https://www.linkedin.com/in/akhil-mende-b9a584136/" target="_blank" class="parallax-button"
-            aria-label="LinkedIn">
+          <a href="https://www.linkedin.com/in/akhil-mende-b9a584136/" target="_blank" rel="noopener"
+            class="parallax-button" aria-label="LinkedIn">
             <span class="btn-front" style="background: #000; color: #fff;">LinkedIn</span>
           </a>
-          <a href="https://github.com/akhil99558" target="_blank" class="parallax-button" aria-label="GitHub">
+          <a href="https://github.com/akhil99558" target="_blank" rel="noopener" class="parallax-button"
+            aria-label="GitHub">
             <span class="btn-front" style="background: #000; color: #fff;">GitHub</span>
           </a>
-          <a href="https://drive.google.com/file/d/1LWUSeGdsLw1Yl8Qtu_8WPjDfUMxCvub1/view?usp=drive_link"
-            target="_blank" class="parallax-button" aria-label="Resume">
+          <a href="Resume.pdf" target="_blank" rel="noopener" class="parallax-button" aria-label="Resume">
             <span class="btn-front" style="background: var(--accent-color); color: #000;">View Resume</span>
           </a>
         </div>

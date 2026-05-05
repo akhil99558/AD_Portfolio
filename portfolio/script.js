@@ -98,45 +98,68 @@ document.addEventListener('DOMContentLoaded', () => {
     const slides = Array.from(track.querySelectorAll('.carousel-slide'));
     const nextBtn = container.querySelector('.next-btn');
     const prevBtn = container.querySelector('.prev-btn');
+    const carouselKey = container.getAttribute('data-carousel');
+    const dotsContainer = document.querySelector(`[data-dots="${carouselKey}"]`);
 
     if(slides.length === 0) return;
 
+    // Build dot indicators
+    let dots = [];
+    if (dotsContainer) {
+      dotsContainer.innerHTML = '';
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+        dot.addEventListener('click', () => {
+          const currentSlide = track.querySelector('.current-slide');
+          if (currentSlide !== slides[i]) moveToSlide(currentSlide, slides[i]);
+        });
+        dotsContainer.appendChild(dot);
+      });
+      dots = Array.from(dotsContainer.querySelectorAll('.carousel-dot'));
+    }
+
+    const updateDots = (targetSlide) => {
+      const idx = slides.indexOf(targetSlide);
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    };
+
     const setSlidePositions = () => {
       const slideWidth = slides[0].getBoundingClientRect().width;
-      
+
       slides.forEach((slide, index) => {
         slide.style.left = slideWidth * index + 'px';
       });
-      
+
       const currentSlide = track.querySelector('.current-slide') || slides[0];
       if (!currentSlide.classList.contains('current-slide')) {
          currentSlide.classList.add('current-slide');
       }
-      
+
       track.style.transition = 'none';
       track.style.transform = 'translateX(-' + currentSlide.style.left + ')';
-      
-      track.offsetHeight;
+
+      void track.offsetHeight;
       track.style.transition = 'transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)';
     };
 
-    setTimeout(setSlidePositions, 100);
+    requestAnimationFrame(() => requestAnimationFrame(setSlidePositions));
     window.addEventListener('resize', setSlidePositions);
 
     const moveToSlide = (currentSlide, targetSlide) => {
       track.style.transform = 'translateX(-' + targetSlide.style.left + ')';
       currentSlide.classList.remove('current-slide');
       targetSlide.classList.add('current-slide');
+      updateDots(targetSlide);
     };
 
     if(nextBtn) {
       nextBtn.addEventListener('click', () => {
         const currentSlide = track.querySelector('.current-slide');
         let nextSlide = currentSlide.nextElementSibling;
-        
-        if (!nextSlide) {
-          nextSlide = slides[0];
-        }
+        if (!nextSlide) nextSlide = slides[0];
         moveToSlide(currentSlide, nextSlide);
       });
     }
@@ -145,10 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
       prevBtn.addEventListener('click', () => {
         const currentSlide = track.querySelector('.current-slide');
         let prevSlide = currentSlide.previousElementSibling;
-        
-        if (!prevSlide) {
-          prevSlide = slides[slides.length - 1];
-        }
+        if (!prevSlide) prevSlide = slides[slides.length - 1];
         moveToSlide(currentSlide, prevSlide);
       });
     }
@@ -184,19 +204,72 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  const blogModal = document.getElementById('blog-modal');
+  const closeModal = () => blogModal && blogModal.classList.remove('show');
+
   const closeModalBtn = document.querySelector('.close-modal');
-  if (closeModalBtn) {
-    closeModalBtn.addEventListener('click', () => {
-      document.getElementById('blog-modal').classList.remove('show');
+  if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+
+  window.addEventListener('click', (e) => {
+    if (e.target === blogModal) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && blogModal && blogModal.classList.contains('show')) {
+      closeModal();
+    }
+  });
+
+  // --- 5. Mobile Hamburger ---
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.getElementById('primary-nav');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
     });
   }
 
-  // Close when clicking outside content
-  window.addEventListener('click', (e) => {
-    const modal = document.getElementById('blog-modal');
-    if (e.target === modal) {
-      modal.classList.remove('show');
-    }
-  });
+  // --- 6. Active Nav Link on Scroll (scroll spy) ---
+  const sections = document.querySelectorAll('section[id], header[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+  if (sections.length && navAnchors.length && 'IntersectionObserver' in window) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navAnchors.forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+    sections.forEach(s => spy.observe(s));
+  }
+
+  // --- 7. Reveal-on-Scroll ---
+  const revealTargets = document.querySelectorAll(
+    '.section-title, .experience-card, .bento-item, .carousel-container, .marquee-container, .contact-container'
+  );
+  revealTargets.forEach(el => el.classList.add('reveal'));
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealTargets.forEach(el => revealObserver.observe(el));
+  } else {
+    revealTargets.forEach(el => el.classList.add('is-visible'));
+  }
 
 });

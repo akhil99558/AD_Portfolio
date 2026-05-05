@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" font-family="Outfit, sans-serif">
+  <defs>
+    <pattern id="g5" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#00f0ff" stroke-opacity="0.15"/>
+    </pattern>
+    <radialGradient id="cyc" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff007f"/>
+      <stop offset="60%" stop-color="#00f0ff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="400" fill="#09090e"/>
+  <rect width="800" height="400" fill="url(#g5)"/>
+  <g transform="translate(400,170)" fill="none" stroke="#00f0ff" stroke-width="3" opacity="0.9">
+    <path d="M0 0 Q60 -60 0 -120 Q-100 -100 -100 0 Q-60 100 60 100 Q160 60 100 -60"/>
+    <path d="M0 0 Q40 -40 0 -80 Q-70 -70 -70 0 Q-40 70 40 70 Q110 40 70 -40"/>
+    <path d="M0 0 Q25 -25 0 -50 Q-45 -45 -45 0 Q-25 45 25 45 Q70 25 45 -25"/>
+  </g>
+  <circle cx="400" cy="170" r="14" fill="url(#cyc)"/>
+  <text x="400" y="370" text-anchor="middle" font-size="34" font-weight="900" letter-spacing="4" fill="#fff">CYCLONE ANALYSIS</text>
+</svg>

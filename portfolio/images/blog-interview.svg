@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" font-family="'Playfair Display', serif">
+  <rect width="800" height="400" fill="#f4f4f0"/>
+  <g transform="translate(70,80)" fill="#b4a0e5" stroke="#000" stroke-width="3">
+    <rect x="0" y="0" width="220" height="140"/>
+    <polygon points="40,140 40,180 90,140"/>
+  </g>
+  <g transform="translate(510,140)" fill="#ffb085" stroke="#000" stroke-width="3">
+    <rect x="0" y="0" width="220" height="140"/>
+    <polygon points="180,140 180,180 130,140"/>
+  </g>
+  <text x="400" y="180" text-anchor="middle" font-size="42" font-style="italic" font-weight="700" fill="#000">Lessons from</text>
+  <text x="400" y="240" text-anchor="middle" font-size="58" font-weight="700" fill="#000" letter-spacing="3">INTERVIEWS</text>
+  <text x="400" y="350" text-anchor="middle" font-family="Outfit, sans-serif" font-size="18" font-weight="800" letter-spacing="6" fill="#000">PREP · MINDSET · ITERATION</text>
+</svg>

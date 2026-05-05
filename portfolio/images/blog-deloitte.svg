@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" font-family="'Playfair Display', serif">
+  <rect width="800" height="400" fill="#f4f4f0"/>
+  <rect x="0" y="0" width="240" height="400" fill="#b4a0e5"/>
+  <rect x="560" y="0" width="240" height="400" fill="#ffb085"/>
+  <g transform="translate(280,90)" fill="#000">
+    <rect x="0" y="160" width="60" height="60"/>
+    <rect x="70" y="120" width="60" height="100"/>
+    <rect x="140" y="80" width="60" height="140"/>
+    <rect x="210" y="40" width="60" height="180"/>
+  </g>
+  <text x="400" y="180" text-anchor="middle" font-size="42" font-style="italic" font-weight="700" fill="#000">Experiences at</text>
+  <text x="400" y="240" text-anchor="middle" font-size="60" font-weight="700" fill="#000" letter-spacing="4">DELOITTE</text>
+  <text x="400" y="345" text-anchor="middle" font-family="Outfit, sans-serif" font-size="18" font-weight="800" letter-spacing="6" fill="#000">CLOUD · AZURE · GROWTH</text>
+</svg>

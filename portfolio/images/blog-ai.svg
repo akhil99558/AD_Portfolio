@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" font-family="'Playfair Display', serif">
+  <rect width="800" height="400" fill="#f4f4f0"/>
+  <g stroke="#000" stroke-width="2" fill="none">
+    <line x1="120" y1="80" x2="280" y2="170"/>
+    <line x1="120" y1="170" x2="280" y2="170"/>
+    <line x1="120" y1="260" x2="280" y2="170"/>
+    <line x1="120" y1="80" x2="280" y2="260"/>
+    <line x1="120" y1="170" x2="280" y2="260"/>
+    <line x1="120" y1="260" x2="280" y2="260"/>
+    <line x1="520" y1="80" x2="680" y2="170"/>
+    <line x1="520" y1="170" x2="680" y2="170"/>
+    <line x1="520" y1="260" x2="680" y2="170"/>
+    <line x1="520" y1="80" x2="680" y2="260"/>
+    <line x1="520" y1="170" x2="680" y2="260"/>
+    <line x1="520" y1="260" x2="680" y2="260"/>
+  </g>
+  <g>
+    <circle cx="120" cy="80" r="14" fill="#b4a0e5" stroke="#000" stroke-width="3"/>
+    <circle cx="120" cy="170" r="14" fill="#b4a0e5" stroke="#000" stroke-width="3"/>
+    <circle cx="120" cy="260" r="14" fill="#b4a0e5" stroke="#000" stroke-width="3"/>
+    <circle cx="280" cy="170" r="14" fill="#ffb085" stroke="#000" stroke-width="3"/>
+    <circle cx="280" cy="260" r="14" fill="#ffb085" stroke="#000" stroke-width="3"/>
+    <circle cx="520" cy="80" r="14" fill="#ffb085" stroke="#000" stroke-width="3"/>
+    <circle cx="520" cy="170" r="14" fill="#ffb085" stroke="#000" stroke-width="3"/>
+    <circle cx="520" cy="260" r="14" fill="#ffb085" stroke="#000" stroke-width="3"/>
+    <circle cx="680" cy="170" r="14" fill="#b4a0e5" stroke="#000" stroke-width="3"/>
+    <circle cx="680" cy="260" r="14" fill="#b4a0e5" stroke="#000" stroke-width="3"/>
+  </g>
+  <text x="400" y="170" text-anchor="middle" font-size="42" font-style="italic" font-weight="700" fill="#000">My Journey with</text>
+  <text x="400" y="230" text-anchor="middle" font-size="68" font-weight="700" fill="#000" letter-spacing="6">AI</text>
+  <text x="400" y="350" text-anchor="middle" font-family="Outfit, sans-serif" font-size="18" font-weight="800" letter-spacing="6" fill="#000">LLMS · GENAI · POCS</text>
+</svg>

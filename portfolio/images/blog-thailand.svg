@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" font-family="'Playfair Display', serif">
+  <rect width="800" height="400" fill="#f4f4f0"/>
+  <rect x="0" y="260" width="800" height="140" fill="#ffb085"/>
+  <circle cx="640" cy="110" r="60" fill="#b4a0e5"/>
+  <g transform="translate(120,140)" fill="#000">
+    <rect x="0" y="120" width="6" height="120"/>
+    <path d="M3 120 Q-30 100 -60 110 Q-25 100 0 80 Q-20 60 -50 70 Q-10 50 5 30 Q-15 10 -40 20 Q5 0 10 0 Q15 0 60 20 Q35 10 15 30 Q30 50 70 70 Q40 60 20 80 Q45 100 80 110 Q50 100 17 120 Z"/>
+  </g>
+  <g transform="translate(660,140)" fill="#000">
+    <rect x="0" y="120" width="5" height="100"/>
+    <path d="M2 120 Q-20 105 -45 115 Q-15 100 5 85 Q-10 70 -35 78 Q5 60 8 50 Q12 60 50 78 Q25 70 12 85 Q30 100 60 115 Q35 105 5 120 Z"/>
+  </g>
+  <text x="400" y="180" text-anchor="middle" font-size="46" font-style="italic" font-weight="700" fill="#000">My Trip to</text>
+  <text x="400" y="230" text-anchor="middle" font-size="64" font-weight="700" fill="#000" letter-spacing="3">THAILAND</text>
+  <text x="400" y="345" text-anchor="middle" font-family="Outfit, sans-serif" font-size="18" font-weight="800" letter-spacing="6" fill="#000">TRAVEL · CULTURE · FOOD</text>
+</svg>
